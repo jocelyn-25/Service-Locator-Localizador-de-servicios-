@@ -1,0 +1,27 @@
+@startuml diagrama_secuencia
+' Diagrama de secuencia: Secuencia: el cliente pide sus servicios al localizador
+title Secuencia: el cliente pide sus servicios al localizador
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+
+participant "AvisoAcademico\n<<Cliente>>" as cliente
+participant "Servicios" as servicios
+participant "LocalizadorServicios\n<<Service Locator>>" as localizador
+participant "RepositorioEstudiantes" as repo
+participant "ServicioNotificaciones" as notificador
+
+cliente -> servicios : localizador()
+servicios --> cliente : el localizador global
+cliente -> localizador : obtener(RepositorioEstudiantes.class)
+localizador --> cliente : repositorio
+cliente -> localizador : obtener(ServicioNotificaciones.class)
+localizador -> localizador : primera vez: ejecuta el proveedor\ny guarda el servicio
+localizador --> cliente : notificador
+cliente -> repo : buscarPorMatricula("2024001")
+repo --> cliente : Estudiante
+cliente -> notificador : enviar(correo, mensaje)
+note over cliente, localizador
+  Dependencia oculta: no aparece
+  en el constructor del cliente.
+end note
+@enduml

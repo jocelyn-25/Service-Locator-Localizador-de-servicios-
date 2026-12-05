@@ -1,0 +1,26 @@
+
+Suite: Cliente que usa el localizador y limitaciones del patrón
+  [OK]    El cliente obtiene sus servicios del localizador y envía el aviso al correo correcto
+  [OK]    Se puede cambiar la implementación sin tocar el cliente
+  [OK]    Una matrícula inexistente no envía ningún aviso
+  [OK]    Limitación: la dependencia faltante se descubre tarde, al usar el cliente
+  [OK]    Contraste: con inyección por constructor la dependencia faltante falla al crear el objeto
+  [OK]    Con las mismas dependencias, localizador e inyección producen el mismo resultado
+  [OK]    El acceso global se puede sustituir y rechaza un localizador nulo
+
+Suite: Servicios perezosos
+  [OK]    Registrar un servicio perezoso no lo crea; el primer obtener sí
+  [OK]    El servicio perezoso se crea una sola vez y se reutiliza
+  [OK]    Registrar una instancia después anula la receta perezosa
+  [OK]    Registrar una receta después reemplaza la instancia anterior
+  [OK]    Con 20 hilos simultáneos el servicio perezoso se crea una sola vez
+
+Suite: Registro y búsqueda de servicios por tipo
+  [OK]    Un servicio registrado se obtiene por su tipo (misma instancia)
+  [OK]    Pedir un servicio no registrado lanza ServicioNoRegistradoException con el tipo
+  [OK]    Registrar de nuevo el mismo tipo reemplaza la implementación
+  [OK]    Servicios de tipos distintos conviven sin mezclarse
+  [OK]    estaRegistrado, eliminar y limpiar
+  [OK]    Los argumentos nulos se rechazan
+
+Resultado: 18 pruebas, 18 exitosas, 0 fallidas.

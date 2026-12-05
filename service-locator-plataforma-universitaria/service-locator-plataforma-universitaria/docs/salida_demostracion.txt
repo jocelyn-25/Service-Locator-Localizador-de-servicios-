@@ -1,0 +1,8 @@
+=== Service Locator: avisos académicos ===
+  (se crea el notificador por primera vez)
+  [Aviso] Para a2024001@alumnos.universidad.edu.mx: Tu inscripción fue confirmada.
+Aviso a 2024001 enviado: true
+  [Aviso] Para a2024001@alumnos.universidad.edu.mx: Hay cambio de aula.
+Aviso a 2024001 enviado: true
+Aviso a 9999999 enviado: false
+Error tardío por dependencia oculta: No hay ningún servicio registrado para: universidad.localizador.ServicioNotificaciones

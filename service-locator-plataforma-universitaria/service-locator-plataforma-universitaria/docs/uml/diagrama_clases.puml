@@ -1,0 +1,74 @@
+@startuml diagrama_clases
+' Diagrama de clases: Service Locator - Avisos académicos de la plataforma universitaria
+title Service Locator - Avisos académicos de la plataforma universitaria
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+left to right direction
+
+class LocalizadorServicios <<Service Locator>> {
+  - instancias : Map<Class<?>, Object>
+  - proveedores : Map<Class<?>, Supplier<?>>
+  + registrar(tipo : Class<T>, servicio : T) : void
+  + registrarPerezoso(tipo : Class<T>, proveedor : Supplier<T>) : void
+  + obtener(tipo : Class<T>) : T
+  + estaRegistrado(tipo : Class<?>) : boolean
+  + eliminar(tipo : Class<?>) : void
+  + limpiar() : void
+}
+
+class Servicios <<Acceso global>> {
+  - {static} actual : LocalizadorServicios
+  + {static} localizador() : LocalizadorServicios
+  + {static} reemplazar(nuevo : LocalizadorServicios) : void
+}
+
+class ServicioNoRegistradoException <<excepción>>
+
+class AvisoAcademico <<Cliente>> {
+  + avisar(matricula : String, mensaje : String) : boolean
+}
+
+class AvisoAcademicoInyectado <<Contraste: inyección>> {
+  - repositorio : RepositorioEstudiantes
+  - notificaciones : ServicioNotificaciones
+  + AvisoAcademicoInyectado(repositorio : RepositorioEstudiantes, notificaciones : ServicioNotificaciones)
+  + avisar(matricula : String, mensaje : String) : boolean
+}
+
+interface RepositorioEstudiantes <<Servicio>> {
+  + buscarPorMatricula(matricula : String) : Optional<Estudiante>
+}
+
+interface ServicioNotificaciones <<Servicio>> {
+  + enviar(destinatario : String, mensaje : String) : void
+}
+
+class RepositorioEstudiantesMemoria <<Implementación>>
+
+class NotificadorConsola <<Implementación>>
+
+class NotificadorEspia <<Doble de prueba>>
+
+class Estudiante <<record>> {
+  + matricula : String
+  + nombre : String
+  + correo : String
+}
+
+Servicios --> LocalizadorServicios : contiene el localizador global
+AvisoAcademico ..> Servicios : lo pide al usar
+AvisoAcademico ..> RepositorioEstudiantes : obtiene del localizador
+AvisoAcademico ..> ServicioNotificaciones : obtiene del localizador
+LocalizadorServicios ..> ServicioNoRegistradoException : lanza si falta un servicio
+RepositorioEstudiantesMemoria ..|> RepositorioEstudiantes
+NotificadorConsola ..|> ServicioNotificaciones
+NotificadorEspia ..|> ServicioNotificaciones
+AvisoAcademicoInyectado --> RepositorioEstudiantes : recibe por constructor
+AvisoAcademicoInyectado --> ServicioNotificaciones : recibe por constructor
+RepositorioEstudiantes ..> Estudiante
+
+note right of AvisoAcademico
+  Dependencias ocultas: no aparecen
+  en el constructor del cliente.
+end note
+@enduml

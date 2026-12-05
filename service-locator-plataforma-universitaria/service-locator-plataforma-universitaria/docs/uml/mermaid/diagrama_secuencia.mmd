@@ -1,0 +1,17 @@
+sequenceDiagram
+    participant cliente as AvisoAcademico <<Cliente>>
+    participant servicios as Servicios
+    participant localizador as LocalizadorServicios <<Service Locator>>
+    participant repo as RepositorioEstudiantes
+    participant notificador as ServicioNotificaciones
+    cliente->>servicios: localizador()
+    servicios-->>cliente: el localizador global
+    cliente->>localizador: obtener(RepositorioEstudiantes.class)
+    localizador-->>cliente: repositorio
+    cliente->>localizador: obtener(ServicioNotificaciones.class)
+    localizador->>localizador: primera vez: ejecuta el proveedor<br/>y guarda el servicio
+    localizador-->>cliente: notificador
+    cliente->>repo: buscarPorMatricula("2024001")
+    repo-->>cliente: Estudiante
+    cliente->>notificador: enviar(correo, mensaje)
+    Note over cliente,localizador: Dependencia oculta: no aparece<br/>en el constructor del cliente.

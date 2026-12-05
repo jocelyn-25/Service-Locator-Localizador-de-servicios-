@@ -1,0 +1,67 @@
+classDiagram
+    direction LR
+    class LocalizadorServicios {
+        <<Service Locator>>
+        -Map~Class, Object~ instancias
+        -Map~Class, Supplier~ proveedores
+        +registrar(Class~T~ tipo, T servicio) void
+        +registrarPerezoso(Class~T~ tipo, Supplier~T~ proveedor) void
+        +obtener(Class~T~ tipo) T
+        +estaRegistrado(Class tipo) boolean
+        +eliminar(Class tipo) void
+        +limpiar() void
+    }
+    class Servicios {
+        <<Acceso global>>
+        -LocalizadorServicios actual$
+        +localizador()$ LocalizadorServicios
+        +reemplazar(LocalizadorServicios nuevo)$ void
+    }
+    class ServicioNoRegistradoException {
+        <<excepción>>
+    }
+    class AvisoAcademico {
+        <<Cliente>>
+        +avisar(String matricula, String mensaje) boolean
+    }
+    class AvisoAcademicoInyectado {
+        <<Contraste: inyección>>
+        -RepositorioEstudiantes repositorio
+        -ServicioNotificaciones notificaciones
+        +AvisoAcademicoInyectado(RepositorioEstudiantes repositorio, ServicioNotificaciones notificaciones)
+        +avisar(String matricula, String mensaje) boolean
+    }
+    class RepositorioEstudiantes {
+        <<Servicio>>
+        +buscarPorMatricula(String matricula) Optional~Estudiante~
+    }
+    class ServicioNotificaciones {
+        <<Servicio>>
+        +enviar(String destinatario, String mensaje) void
+    }
+    class RepositorioEstudiantesMemoria {
+        <<Implementación>>
+    }
+    class NotificadorConsola {
+        <<Implementación>>
+    }
+    class NotificadorEspia {
+        <<Doble de prueba>>
+    }
+    class Estudiante {
+        <<record>>
+        +String matricula
+        +String nombre
+        +String correo
+    }
+    Servicios --> LocalizadorServicios : contiene el localizador global
+    AvisoAcademico ..> Servicios : lo pide al usar
+    AvisoAcademico ..> RepositorioEstudiantes : obtiene del localizador
+    AvisoAcademico ..> ServicioNotificaciones : obtiene del localizador
+    LocalizadorServicios ..> ServicioNoRegistradoException : lanza si falta un servicio
+    RepositorioEstudiantes <|.. RepositorioEstudiantesMemoria
+    ServicioNotificaciones <|.. NotificadorConsola
+    ServicioNotificaciones <|.. NotificadorEspia
+    AvisoAcademicoInyectado --> RepositorioEstudiantes : recibe por constructor
+    AvisoAcademicoInyectado --> ServicioNotificaciones : recibe por constructor
+    RepositorioEstudiantes ..> Estudiante
